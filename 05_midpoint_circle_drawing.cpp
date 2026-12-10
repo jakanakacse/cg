@@ -24,13 +24,13 @@ void midpoint(int xc, int yc, int r, int color) {
     while (x <= y) {
         cout << step++ << "\t(" << x << ", " << y << ")\t" << p << "\n";
         plot8(xc, yc, x, y, color);
-        x++;
         if (p < 0) {
-            p += 2 * x + 1;
+            p += 2 * x + 3;
         } else {
+            p += 2 * (x - y) + 5;
             y--;
-            p += 2 * (x - y) + 1;
         }
+        x++;
     }
 }
 
