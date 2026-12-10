@@ -4,13 +4,12 @@
 using namespace std;
 
 int originX, originY;
-double x[4], y[4];
 
 void drawLine(double x1, double y1, double x2, double y2) {
     line(originX + round(x1), originY - round(y1), originX + round(x2), originY - round(y2));
 }
 
-void drawRect(double hx, double hy, int color) {
+void drawRect(double x[], double y[], double hx, double hy, int color) {
     setcolor(color);
     double rx[4], ry[4];
     for (int i = 0; i < 4; i++) {
@@ -42,8 +41,8 @@ int main() {
     printMatrix("Y-Shear Matrix", 0, hy);
     printMatrix("Combined XY-Shear Matrix", hx, hy);
 
-    x[0] = xmin; x[1] = xmax; x[2] = xmax; x[3] = xmin;
-    y[0] = ymin; y[1] = ymin; y[2] = ymax; y[3] = ymax;
+    double x[] = {xmin, xmax, xmax, xmin};
+    double y[] = {ymin, ymin, ymax, ymax};
 
     int gd = DETECT, gm;
     initgraph(&gd, &gm, (char*)"");
@@ -55,10 +54,10 @@ int main() {
     drawLine(-300, 0, 300, 0);
     drawLine(0, -300, 0, 300);
 
-    drawRect(0, 0, WHITE);
-    drawRect(hx, 0, GREEN);
-    drawRect(0, hy, CYAN);
-    drawRect(hx, hy, YELLOW);
+    drawRect(x, y, 0, 0, WHITE);
+    drawRect(x, y, hx, 0, GREEN);
+    drawRect(x, y, 0, hy, CYAN);
+    drawRect(x, y, hx, hy, YELLOW);
 
     getch();
     closegraph();
